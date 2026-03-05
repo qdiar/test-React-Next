@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/* ── Theme tokens ─────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Brand */
+  --color-brand: #7B5AFF;
+  --color-brand-hover: #6B47F0;
+  --color-brand-glow: rgba(123, 90, 255, 0.35);
+  --color-brand-muted: rgba(123, 90, 255, 0.12);
+
+  /* Surfaces */
+  --color-surface: #08080F;
+  --color-surface-raised: #0E0E1A;
+  --color-surface-card: #12121E;
+  --color-surface-input: #16162A;
+  --color-surface-border: rgba(255, 255, 255, 0.06);
+  --color-surface-border-hover: rgba(255, 255, 255, 0.12);
+
+  /* Accents */
+  --color-accent-green: #34D399;
+  --color-accent-red: #F87171;
+  --color-accent-yellow: #FBBF24;
+  --color-accent-blue: #60A5FA;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* Shadows */
+  --shadow-glow: 0 0 40px -8px rgba(123, 90, 255, 0.3);
+  --shadow-glow-sm: 0 0 20px -4px rgba(123, 90, 255, 0.2);
+  --shadow-card: 0 8px 32px -4px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-input: 0 2px 8px -2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.4s ease-out;
+  --animate-slide-up: slide-up 0.4s ease-out;
+  --animate-scale-in: scale-in 0.3s ease-out;
+  --animate-pulse-slow: pulse 3s ease-in-out infinite;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* ── Custom utilities ─────────────────────────────────────────────────────── */
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(135deg, #7B5AFF 0%, #9F7AFF 50%, #7B5AFF 100%);
+}
+
+@utility bg-gradient-page {
+  background-image: radial-gradient(
+    ellipse 80% 60% at 50% -20%,
+    rgba(123, 90, 255, 0.08) 0%,
+    transparent 60%
+  );
+}
+
+/* ── Base styles ──────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: #e8e8f0;
+  }
+
+  ::selection {
+    background-color: rgba(123, 90, 255, 0.3);
+    color: white;
+  }
+
+  /* Remove number input spinners */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+}
+
+/* ── Custom checkbox ──────────────────────────────────────────────────────── */
+
+.custom-checkbox {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.custom-checkbox:hover {
+  border-color: rgba(123, 90, 255, 0.5);
+  background: rgba(123, 90, 255, 0.08);
+}
+
+.custom-checkbox:checked {
+  background: #7b5aff;
+  border-color: #7b5aff;
+}
+
+.custom-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 5px;
+  width: 5px;
+  height: 9px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.custom-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #08080f, 0 0 0 4px rgba(123, 90, 255, 0.5);
+}
+
+.custom-checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

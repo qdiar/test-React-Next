@@ -1,0 +1,29 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+
+  unit-tests:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      CI: "true"
+    command: sh -lc "npm ci && npm run test:ci"
+
+  e2e-tests:
+    image: mcr.microsoft.com/playwright:v1.58.2-jammy
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      CI: "true"
+    command: bash -lc "npm ci && npm run test:e2e"
