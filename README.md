@@ -2,6 +2,8 @@
 
 Производственная страница вывода средств на **Next.js 16 App Router**, **TypeScript**, **Zustand 5**, **Tailwind CSS v4** и **React Hook Form + Zod**.
 
+**Demo:** [https://test-react-next-xi.vercel.app/withdraw](https://test-react-next-xi.vercel.app/withdraw)
+
 ---
 
 ## Быстрый старт
@@ -200,6 +202,11 @@ npm test
 | API error (409) | Сообщение о конфликте, без кнопки Retry |
 | Double submit | Кнопка отключена во время loading, store блокирует параллельные submit |
 | Retry with same key | После network error повтор использует тот же `idempotency_key` |
+| Network error | Показывает сообщение об ошибке сети с кнопкой Retry |
+| Reset after success | «Make another withdrawal» возвращает к форме, store сбрасывается |
+| Empty fields disabled | Кнопка submit отключена при пустых полях |
+| Invalid amount | Валидация показывает ошибку для amount = 0 |
+| Start over from error | «Start over» из error-состояния сбрасывает store в idle |
 
 ### E2E-тесты (Playwright)
 
@@ -212,3 +219,10 @@ npm run test:e2e
 | Full happy path | Заполнение формы -> submit -> success -> start over |
 | Form validation | Submit недоступен, пока форма невалидна |
 | Persistence after reload | Success-состояние сохраняется после перезагрузки (sessionStorage, TTL 5 минут) |
+| Pending status badge | Success view показывает бейдж «Pending» и правильный destination |
+| All withdrawal details | Success view содержит все строки (ID, Amount, Destination, Status, Created) |
+| Reset to empty form | «Make another withdrawal» возвращает пустую форму |
+| Zero amount validation | Валидация показывает ошибку для amount = 0 |
+| Negative amount validation | Валидация показывает ошибку для отрицательного amount |
+| Checkbox toggle | Submit отключён без чекбокса, включается/выключается при toggle |
+| Page structure | Заголовок, описание и ссылка «Back» видны на странице |
